@@ -20,7 +20,14 @@ function updateCount() {
  */
 function filterItemsBySize(maxSize) {
   const items = Array.from(itemList.children);
-
+  for(let i=0; i<items.length; i++){
+    if(items[i].textContent.length != sizeInput.value){
+      items[i].style.display='none';
+    }
+    else{
+      items[i].style.display='block';
+    }
+  }
   // TODO: Parcourir les éléments et afficher uniquement ceux
   // dont la longueur du texte est égale ou inférieure à maxSize.
   // Utilisez item.style.display pour gérer l'affichage.
@@ -36,9 +43,13 @@ function filterItemsBySize(maxSize) {
  */
 function sortItemsAlphabetically() {
   const items = Array.from(itemList.children);
-
-  // TODO: Filtrer les éléments visibles, les trier par ordre alphabétique
-  // avec localeCompare, puis les réinsérer dans itemList dans l'ordre.
+  let sorteditems = [];
+  for(i=0; i<items.length;i++){
+    sorteditems[i]=items[i].textContent;
+  }
+  sortButton.addEventListener('click', function (){
+  sorteditems.sort((a, b) => a.localeCompare(b));
+  });
   
 }
 
